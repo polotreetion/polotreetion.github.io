@@ -1,0 +1,215 @@
+/* Homepage editorial layout */
+.post-header.no-subtitle {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--global-text-color);
+  margin-bottom: 44px;
+}
+
+.home-introduction {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.home-copy p {
+  font-family: var(--site-sans);
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--global-text-color);
+  margin: 0 0 20px 0;
+}
+
+.home-copy code.bio-highlight {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.94em;
+  color: var(--site-accent);
+  background-color: rgba(181, 43, 41, 0.07);
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+
+html[data-theme="dark"] .home-copy code.bio-highlight {
+  background-color: rgba(239, 138, 131, 0.14);
+}
+
+.home-copy .bio-emphasis {
+  font-weight: 600;
+  color: var(--global-text-color);
+}
+
+.home-copy p.home-interests-lead {
+  margin-bottom: 10px;
+}
+
+.home-interests-list {
+  margin: 0 0 24px 0;
+  padding-left: 22px;
+  list-style-type: disc;
+}
+
+.home-interests-list li {
+  font-family: var(--site-sans);
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--global-text-color);
+  margin-bottom: 4px;
+}
+
+.home-links {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-family: var(--site-sans);
+  font-size: 14px;
+}
+
+.home-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--site-accent);
+  text-decoration: none !important;
+  border-bottom: 1px solid var(--site-accent);
+  transition: opacity 0.15s ease;
+}
+
+.home-links a:hover {
+  opacity: 0.78;
+}
+
+.home-portrait {
+  margin: 0;
+}
+
+.home-portrait img {
+  width: 100%;
+  max-width: 310px;
+  margin-left: auto;
+  height: auto;
+  display: block;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Auto-scrolling News Ticker on Homepage */
+.home-news {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--site-rule);
+}
+
+.home-news h2,
+.home-publications h2 {
+  font-family: var(--site-serif);
+  font-size: clamp(30px, 3.6vw, 38px);
+  font-weight: 400 !important;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--global-text-color);
+  margin: 0;
+}
+
+.home-news-ticker {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.home-news-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  animation: home-news-marquee 48s linear infinite;
+}
+
+.home-news-ticker:hover .home-news-track,
+.home-news-ticker:focus-within .home-news-track {
+  animation-play-state: paused;
+}
+
+.home-news-group {
+  flex-shrink: 0;
+}
+
+.home-news-ticker .news-table th,
+.home-news-ticker .news-table td {
+  font-size: 15px;
+  padding: 8px 0;
+}
+
+@keyframes home-news-marquee {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-news-ticker {
+    height: auto;
+    max-height: 240px;
+    overflow-y: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .home-news-track {
+    animation: none;
+  }
+
+  .home-news-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Selected Publications */
+.home-publications {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--site-rule);
+}
+
+.home-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.home-section-link {
+  font-family: var(--site-sans);
+  font-size: 13px;
+  color: var(--site-accent) !important;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-section-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .home-introduction {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 700px) {
+  .home-introduction {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .home-portrait img {
+    max-width: 260px;
+    margin-left: 0;
+  }
+}
