@@ -1,0 +1,7 @@
+# Local development configuration overrides (Windows)
+# Usage: bundle exec jekyll serve --config _config.yml,_config_local.yml --livereload
+url: http://localhost:4000
+baseurl: ""
+
+imagemagick:
+  enabled: false

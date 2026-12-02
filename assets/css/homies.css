@@ -1,0 +1,73 @@
+/* Homies / Friends editorial layout */
+.homies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 48px;
+}
+
+.homie-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--site-rule);
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+.homie-avatar {
+  width: clamp(76px, 8vw, 96px);
+  height: clamp(76px, 8vw, 96px);
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1px solid var(--site-rule);
+  border-radius: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--site-serif);
+  font-size: 28px;
+  color: var(--site-muted);
+  background: transparent;
+}
+
+.homie-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.homie-name {
+  font-family: var(--site-serif);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 400 !important;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--global-text-color);
+  margin: 0 0 6px 0;
+}
+
+.homie-card:hover .homie-name {
+  color: var(--site-accent);
+}
+
+.homie-domain {
+  font-family: var(--site-sans);
+  font-size: 13px;
+  color: var(--site-muted);
+  margin: 0;
+  word-break: break-word;
+}
+
+.homie-arrow {
+  font-family: var(--site-sans);
+  font-size: 18px;
+  color: var(--site-accent);
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .homies-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

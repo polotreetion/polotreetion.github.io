@@ -1,0 +1,77 @@
+/* News page styling inspired by zhaowumian7.github.io */
+.news-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.news-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: none;
+  margin: 0;
+}
+
+.news-table tr {
+  border: none;
+}
+
+.news-table th,
+.news-table td {
+  border: none !important;
+  padding: 10px 0;
+  vertical-align: top;
+  font-family: var(--site-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--global-text-color);
+  background: transparent !important;
+}
+
+.news-table th {
+  width: 165px;
+  padding-right: 28px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.news-table td strong {
+  font-weight: 700;
+  color: var(--global-text-color);
+}
+
+.news-table td a {
+  color: var(--site-accent);
+  text-decoration: none;
+}
+
+.news-table td a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .news-table,
+  .news-table tbody,
+  .news-table tr,
+  .news-table th,
+  .news-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .news-table tr {
+    padding: 10px 0;
+  }
+
+  .news-table th {
+    padding: 0 0 2px 0;
+    font-size: 14px;
+  }
+
+  .news-table td {
+    padding: 0;
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,36 @@
+---
+layout: default
+---
+<div class="post">
+  <header class="post-header{% unless page.subtitle %} no-subtitle{% endunless %}">
+    {% if page.eyebrow %}
+      <p class="editorial-eyebrow">{{ page.eyebrow }}</p>
+    {% endif %}
+    <h1 class="post-title">
+      {% if site.title == 'blank' %}
+        {{- site.first_name }}
+        {% if site.middle_name and site.middle_name != '' %}{{ site.middle_name }} {% endif %}
+        {{- site.last_name -}}
+      {% else %}
+        {{- site.title -}}
+      {% endif %}
+    </h1>
+    {% if page.subtitle %}
+      <p class="desc">{{ page.subtitle }}</p>
+    {% endif %}
+  </header>
+
+  <article>
+    {{ content }}
+
+    {% if page.selected_papers %}
+      <section class="home-publications">
+        <div class="home-section-heading">
+          <h2>Selected Publications</h2>
+          <a class="home-section-link" href="{{ '/publications/' | relative_url }}">All publications ↗</a>
+        </div>
+        {% include selected_papers.liquid %}
+      </section>
+    {% endif %}
+  </article>
+</div>
