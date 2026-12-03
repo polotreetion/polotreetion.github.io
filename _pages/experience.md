@@ -34,7 +34,7 @@ extra_css:
   <h2>Teaching</h2>
 
   <div class="exp-item">
-    <div class="exp-date">Spring 2026</div>
+    <div class="exp-date">Fall 2026</div>
     <div class="exp-body">
       <h3>Teaching Assistant &mdash; Digital Image Processing</h3>
       <p class="exp-org">School of Information Science and Technology, ShanghaiTech University</p>
